@@ -18,7 +18,7 @@
                 <TextBox Width="150" Margin="10" Height="20" Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"/>
             </DockPanel>
             <DockPanel>
-                <Button Content="登录" Width="60" Height="20" Margin="10"/>
+                <Button Content="登录" Width="60" Height="20" Margin="10" HorizontalAlignment="Right"/>
                 <Button Content="退出" Width="60" Height="20" Margin="10" HorizontalAlignment="Right"/>
                
             </DockPanel>
