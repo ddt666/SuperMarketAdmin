@@ -1,0 +1,27 @@
+﻿<Window x:Class="超市管理系统.View.LoginView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:超市管理系统.View"
+        mc:Ignorable="d"
+        DataContext="{Binding Source={StaticResource Locator}, Path=LoginViewModel}"
+        Title="用户登录" Height="250" Width="450">
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <DockPanel>
+                <TextBlock Text="用户名:" Width="50" Margin="5" VerticalAlignment="Center"/>
+                <TextBox Width="150" Margin="10" Height="20" Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}"/>
+            </DockPanel>
+            <DockPanel>
+                <TextBlock Text="密码:" Width="50" Margin="5" VerticalAlignment="Center"/>
+                <TextBox Width="150" Margin="10" Height="20" Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"/>
+            </DockPanel>
+            <DockPanel>
+                <Button Content="登录" Width="60" Height="20" Margin="10"/>
+                <Button Content="退出" Width="60" Height="20" Margin="10" HorizontalAlignment="Right"/>
+               
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>
