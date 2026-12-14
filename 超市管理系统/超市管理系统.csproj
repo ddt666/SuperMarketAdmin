@@ -79,6 +79,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AppData.cs" />
     <Compile Include="DAL\IProvider.cs" />
     <Compile Include="DAL\Member.cs">
       <DependentUpon>ShoppingDBModel.tt</DependentUpon>

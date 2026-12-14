@@ -1,0 +1,22 @@
+﻿using GalaSoft.MvvmLight;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using 超市管理系统.DAL;
+
+namespace 超市管理系统
+{
+    public class AppData : ObservableObject
+    {
+        // 单例
+        // Lazy<T> 默认构造就是线程安全，.NET Framework 4.0+ 就支持
+        public static readonly Lazy<AppData> _lazyInstance = new Lazy<AppData>(() => new AppData());
+
+        /// <summary>
+        /// 当前登录的用户
+        /// </summary>
+        public Member CurrentMember { get; private set; }=new Member();
+    }
+}
