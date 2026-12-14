@@ -29,7 +29,7 @@ namespace 超市管理系统.ViewModel
 
         #region commands
         /// <summary>
-        /// 登录
+        /// 登录命令
         /// </summary>
         //public RelayCommand LoginCommand
         //{
