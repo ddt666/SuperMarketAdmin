@@ -17,6 +17,6 @@ namespace 超市管理系统
         /// <summary>
         /// 当前登录的用户
         /// </summary>
-        public Member CurrentMember { get; private set; }=new Member();
+        public Member CurrentMember { get;  set; }=new Member();
     }
 }

@@ -60,9 +60,9 @@ namespace 超市管理系统.ViewModel
         }
 
         /// <summary>
-        /// 登录界面是一个属性，Login的类型是LoginViewModel
+        /// 登录界面是一个属性，LoginViewModel的类型是LoginViewModel
         /// </summary>
-        public LoginViewModel Login
+        public LoginViewModel LoginViewModel
         {
             get
             {

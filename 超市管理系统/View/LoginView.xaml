@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:超市管理系统.View"
         mc:Ignorable="d"
+        x:Name="loginView"
         WindowStartupLocation="CenterScreen"
         DataContext="{Binding Source={StaticResource Locator}, Path=LoginViewModel}"
         Title="用户登录" Height="250" Width="450">
@@ -12,15 +13,15 @@
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
             <DockPanel>
                 <TextBlock Text="用户名:" Width="50" Margin="5" VerticalAlignment="Center"/>
-                <TextBox Width="150" Margin="10" Height="20" Text="{Binding AppData.CurrentMember.UserName,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox Width="150" Margin="10" Height="20" Text="{Binding Member.Name,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
             </DockPanel>
             <DockPanel>
                 <TextBlock Text="密码:" Width="50" Margin="5" VerticalAlignment="Center"/>
-                <TextBox Width="150" Margin="10" Height="20" Text="{Binding AppData.CurrentMember.Password,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox Width="150" Margin="10" Height="20" Text="{Binding Member.Password,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
             </DockPanel>
             <DockPanel>
-                <Button Content="登录" Width="60" Height="20" Margin="10" HorizontalAlignment="Right"/>
-                <Button Content="退出" Width="60" Height="20" Margin="10" HorizontalAlignment="Right"/>
+                <Button Content="登录" Command="{Binding LoginCommand}" Width="60" Height="20" Margin="10" HorizontalAlignment="Right"/>
+                <Button Content="退出" Command="{Binding ExitCommand}" CommandParameter="{Binding ElementName=loginView}" Width="60" Height="20" Margin="10" HorizontalAlignment="Right"/>
                
             </DockPanel>
         </StackPanel>
