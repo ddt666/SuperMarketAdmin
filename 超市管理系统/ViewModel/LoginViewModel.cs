@@ -10,15 +10,15 @@ using 超市管理系统.View;
 
 namespace 超市管理系统.ViewModel
 {
-    public class LoginViewModel : ViewModelBase
+    public class LoginViewModel : ViewModelBase2
     {
         MemberProvider memberProvider = new MemberProvider();
         /// <summary>
         /// 当前用户，只读
         /// </summary>
-        public AppData AppData => AppData._lazyInstance.Value;
+        
 
-        private Member _member = new Member{Name="admin", Password = "1" };
+        private Member _member = new Member(){Name="admin", Password = "1" };
 
         public Member Member
         {
@@ -38,7 +38,7 @@ namespace 超市管理系统.ViewModel
         //        return new RelayCommand(() => { });
         //    }
         //}
-        public RelayCommand LoginCommand => new RelayCommand(() => { 
+        public RelayCommand<LoginView> LoginCommand => new RelayCommand<LoginView>((view) => { 
             if (string.IsNullOrEmpty(Member.Name) || string.IsNullOrEmpty(Member.Password))
             {
                 System.Windows.MessageBox.Show("用户名或密码不能为空","提示",System.Windows.MessageBoxButton.OK,System.Windows.MessageBoxImage.Warning);
@@ -53,6 +53,9 @@ namespace 超市管理系统.ViewModel
                 return;
             }
             AppData.CurrentMember = model;
+            
+            new MainWindow().Show();
+            view.Close();
 
         });
         // 退出命令

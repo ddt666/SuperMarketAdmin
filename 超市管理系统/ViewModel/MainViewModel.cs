@@ -14,8 +14,9 @@ namespace 超市管理系统.ViewModel
     /// See http://www.galasoft.ch/mvvm
     /// </para>
     /// </summary>
-    public class MainViewModel : ViewModelBase
+    public class MainViewModel : ViewModelBase2
     {
+        
         /// <summary>
         /// Initializes a new instance of the MainViewModel class.
         /// </summary>

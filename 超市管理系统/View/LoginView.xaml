@@ -20,7 +20,7 @@
                 <TextBox Width="150" Margin="10" Height="20" Text="{Binding Member.Password,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
             </DockPanel>
             <DockPanel>
-                <Button Content="登录" Command="{Binding LoginCommand}" Width="60" Height="20" Margin="10" HorizontalAlignment="Right"/>
+                <Button Content="登录" Command="{Binding LoginCommand}" CommandParameter="{Binding ElementName=loginView}" Width="60" Height="20" Margin="10" HorizontalAlignment="Right"/>
                 <Button Content="退出" Command="{Binding ExitCommand}" CommandParameter="{Binding ElementName=loginView}" Width="60" Height="20" Margin="10" HorizontalAlignment="Right"/>
                
             </DockPanel>
