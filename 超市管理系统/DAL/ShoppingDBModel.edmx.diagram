@@ -5,8 +5,13 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="c7bc65b2d1f843f3a1dcc1665f998f2a" Name="Diagram1">
-        <EntityTypeShape EntityType="ShoppingDBModel.Member" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="ShoppingDBModel.Product" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoppingDBModel.Customer" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="ShoppingDBModel.Member" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="ShoppingDBModel.Order" Width="1.5" PointX="0.75" PointY="3.75" />
+        <EntityTypeShape EntityType="ShoppingDBModel.OrderDetail" Width="1.5" PointX="2.75" PointY="3.75" />
+        <EntityTypeShape EntityType="ShoppingDBModel.Product" Width="1.5" PointX="4.75" PointY="0.75" />
+        <EntityTypeShape EntityType="ShoppingDBModel.Supplier" Width="1.5" PointX="6.75" PointY="0.75" />
+        <EntityTypeShape EntityType="ShoppingDBModel.Stock" Width="1.5" PointX="5.375" PointY="4.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
