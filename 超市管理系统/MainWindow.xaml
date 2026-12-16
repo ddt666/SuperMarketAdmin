@@ -7,14 +7,34 @@
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         DataContext="{Binding Source={StaticResource Locator}, Path=Main}"
-        Title="{Binding AppData.Title}" Height="450" Width="800" Background="{Binding AppData.BackGroundColor}">
+        Title="{Binding AppData.Title}" Height="700" Width="1200" Background="{Binding AppData.BackGroundColor}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition />
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0"></Grid>
-        <Grid Grid.Row="1">
+        <!--顶部内容-->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <!-- 侧边栏 -->
+                <ColumnDefinition Width="200"/>
+                <!-- 主内容区 -->
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <!-- 侧边栏 -->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="{Binding AppData.Title}" FontSize="24" FontWeight="Bold" Margin="10"/>
+                <Button Content="库存管理" Command="{Binding ShowStockCommand}" Margin="10"/>
+                <Button Content="销售管理" Command="{Binding ShowSalesCommand}" Margin="10"/>
+                <Button Content="会员管理" Command="{Binding ShowMemberCommand}" Margin="10"/>
+                <Button Content="系统设置" Command="{Binding ShowSettingsCommand}" Margin="10"/>
+            </StackPanel>
+        </Grid>
+        
+        
+        <!--底部状态栏-->
+            <Grid Grid.Row="1">
             <StatusBar>
                 <StatusBarItem>
                     <TextBlock>
