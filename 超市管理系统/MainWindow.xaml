@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         DataContext="{Binding Source={StaticResource Locator}, Path=Main}"
-        Title="{Binding AppData.Title}" Height="700" Width="1200" Background="{Binding AppData.BackGroundColor}">
+        Title="{Binding AppData.FullTitle}" Height="700" Width="1200" Background="{Binding AppData.BackGroundColor}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition />
@@ -23,18 +23,56 @@
             </Grid.ColumnDefinitions>
 
             <!-- 侧边栏 -->
-            <StackPanel Grid.Column="0">
-                <TextBlock Text="{Binding AppData.Title}" FontSize="24" FontWeight="Bold" Margin="10"/>
-                <Button Content="库存管理" Command="{Binding ShowStockCommand}" Margin="10"/>
-                <Button Content="销售管理" Command="{Binding ShowSalesCommand}" Margin="10"/>
-                <Button Content="会员管理" Command="{Binding ShowMemberCommand}" Margin="10"/>
-                <Button Content="系统设置" Command="{Binding ShowSettingsCommand}" Margin="10"/>
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal">
+                    <TextBlock Text="&#xf218;" FontFamily="/Fonts/#FontAwesome" FontSize="30"  Margin="10">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush>
+                                <!--开始为蓝色-->
+                                <GradientStop Color="#FF00BFFF" Offset="0.0"/>
+                                <!--结束为红色-->
+                                <GradientStop Color="#FFFF4500" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                    </TextBlock>
+                    <TextBlock Text="{Binding AppData.Title}" FontFamily="/Fonts/#FontAwesome" FontSize="20"  VerticalAlignment="Center">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush>
+                                <!--开始为蓝色-->
+                                <GradientStop Color="#FF00BFFF" Offset="0.0"/>
+                                <!--结束为红色-->
+                                <GradientStop Color="#FFFF4500" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Grid.Row="1">
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="首页" Tag="&#xf218;"/>
+                    <RadioButton Content="商品下单"/>
+                    <RadioButton Content="商品管理"/>
+                    <RadioButton Content="顾客管理"/>
+                    <RadioButton Content="供应商管理"/>
+                    <RadioButton Content="出库管理"/>
+                    <RadioButton Content="入库管理"/>
+                    <RadioButton Content="订单详情"/>
+                    <RadioButton Content="用户管理"/>
+                    <RadioButton Content="系统设置"/>
+                </StackPanel>
+
+            </Grid>
+            <!-- 主内容区 -->
+            <StackPanel>
+
             </StackPanel>
         </Grid>
-        
-        
+
+
         <!--底部状态栏-->
-            <Grid Grid.Row="1">
+        <Grid Grid.Row="1">
             <StatusBar>
                 <StatusBarItem>
                     <TextBlock>
@@ -44,7 +82,7 @@
                 </StatusBarItem>
             </StatusBar>
         </Grid>
-        
+
     </Grid>
-    
+
 </Window>

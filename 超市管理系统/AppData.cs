@@ -20,9 +20,10 @@ namespace 超市管理系统
         /// </summary>
         public Member CurrentMember { get;  set; }=new Member();
 
-        public string Title  => "超市管理系统";
+        public string FullTitle => Title + "管理系统";
+        public string Title  => "XX超市";
         //public string Title => "超市管理系统";
 
-        public SolidColorBrush BackGroundColor => new SolidColorBrush(Colors.LightBlue);
+        public SolidColorBrush BackGroundColor => new SolidColorBrush(Color.FromArgb(255, 255, 255, 255));
     }
 }
