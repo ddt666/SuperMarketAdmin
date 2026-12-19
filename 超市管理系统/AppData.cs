@@ -24,6 +24,6 @@ namespace 超市管理系统
         public string Title  => "XX超市";
         //public string Title => "超市管理系统";
 
-        public SolidColorBrush BackGroundColor => new SolidColorBrush(Color.FromArgb(255, 255, 255, 255));
+        public SolidColorBrush BackGroundColor => new SolidColorBrush(Color.FromRgb(46, 46, 46));
     }
 }
