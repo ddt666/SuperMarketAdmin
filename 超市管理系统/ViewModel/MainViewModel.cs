@@ -1,4 +1,7 @@
 using GalaSoft.MvvmLight;
+using GalaSoft.MvvmLight.Command;
+using System;
+using 超市管理系统.View;
 
 namespace 超市管理系统.ViewModel
 {
@@ -30,6 +33,28 @@ namespace 超市管理系统.ViewModel
             ////{
             ////    // Code runs "for real"
             ////}
+            ///
+            CurrentView = new IndexView();
         }
+
+        private object _currentView;
+        public object CurrentView
+        {
+            get => _currentView;
+            set => Set(ref _currentView, value);
+        }
+
+        /// <summary>
+        /// 点击菜单按钮时，切换主内容区的内容
+        /// </summary>
+        public RelayCommand<string> NavigateCommand => new RelayCommand<string>((viewName) =>
+        {
+            if (string.IsNullOrWhiteSpace(viewName)) return;
+
+            var type = Type.GetType($"超市管理系统.View.{viewName}");
+            if (type == null) return;
+
+            CurrentView = Activator.CreateInstance(type);
+        });
     }
 }

@@ -14,16 +14,16 @@
             <RowDefinition Height="200"></RowDefinition>
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Run Text="{Binding AppData.FullTitle, Mode=OneWay}" FontSize="40" FontWeight="Bold"/>
+        <TextBlock Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding AppData.ForeGroundColor}">
+            <Run Text="{Binding AppData.FullTitle, Mode=OneWay}" FontSize="40" FontWeight="Bold" />
         </TextBlock>
         <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
             <DockPanel>
-                <TextBlock Text="用户名:" Width="50" Margin="5" VerticalAlignment="Center"/>
+                <TextBlock Text="用户名:" Width="50" Margin="5" VerticalAlignment="Center" Foreground="{Binding AppData.ForeGroundColor}"/>
                 <TextBox Width="150" Margin="10" Height="20" Text="{Binding Member.Name,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
             </DockPanel>
             <DockPanel>
-                <TextBlock Text="密码:" Width="50" Margin="5" VerticalAlignment="Center"/>
+                <TextBlock Text="密码:" Width="50" Margin="5" VerticalAlignment="Center" Foreground="{Binding AppData.ForeGroundColor}"/>
                 <TextBox Width="150" Margin="10" Height="20" Text="{Binding Member.Password,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
             </DockPanel>
             <DockPanel>

@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:超市管理系统"
+        xmlns:view="clr-namespace:超市管理系统.View"
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         DataContext="{Binding Source={StaticResource Locator}, Path=Main}"
@@ -17,7 +18,7 @@
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <!-- 侧边栏 -->
-                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="150"/>
                 <!--分割线-->
                 <ColumnDefinition Width="2"/>
                 <!-- 主内容区 -->
@@ -53,25 +54,26 @@
                     </TextBlock>
                 </StackPanel>
                 <StackPanel Grid.Row="1">
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="首页" Tag="&#xf218;" />
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="商品下单"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="商品管理"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="顾客管理"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="供应商管理"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="出库管理"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="入库管理"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="订单详情"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="用户管理"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="系统设置"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="首页" Tag="&#xf015;" Command="{Binding NavigateCommand}"
+    CommandParameter="IndexView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="商品下单" Tag="&#xf217;" Command="{Binding NavigateCommand}"
+    CommandParameter="OrderView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="商品管理" Tag="&#xf16b;"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="顾客管理" Tag="&#xf2bc;"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="供应商管理" Tag="&#xf0d1;"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="出库管理" Tag="&#xf0ce;"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="入库管理" Tag="&#xf00b;"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="订单详情" Tag="&#xf1e8;"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="用户管理" Tag="&#xf2be;"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="系统设置" Tag="&#xf085;"/>
                 </StackPanel>
 
             </Grid>
             <!-- 分割线 -->
             <Grid Grid.Column="1" Background="Gray" Width="2"/>
             <!-- 主内容区 -->
-            <StackPanel Grid.Column="2">
-
-            </StackPanel>
+            <ContentControl x:Name="container" Grid.Column="2" Content="{Binding CurrentView}">
+            </ContentControl>
         </Grid>
 
 

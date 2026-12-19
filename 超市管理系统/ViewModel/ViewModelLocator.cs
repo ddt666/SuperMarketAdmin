@@ -45,7 +45,10 @@ namespace 超市管理系统.ViewModel
 
             SimpleIoc.Default.Register<MainViewModel>();
             SimpleIoc.Default.Register<LoginViewModel>();
-            
+            SimpleIoc.Default.Register<IndexViewModel>();
+            SimpleIoc.Default.Register<OrderViewModel>();
+
+
         }
 
         /// <summary>
@@ -67,6 +70,22 @@ namespace 超市管理系统.ViewModel
             get
             {
                 return ServiceLocator.Current.GetInstance<LoginViewModel>();
+            }
+        }
+
+        public IndexViewModel IndexViewModel
+        {
+            get
+            {
+                return ServiceLocator.Current.GetInstance<IndexViewModel>();
+            }
+        }
+
+        public OrderViewModel OrderViewModel
+        {
+            get
+            {
+                return ServiceLocator.Current.GetInstance<OrderViewModel>();
             }
         }
 
