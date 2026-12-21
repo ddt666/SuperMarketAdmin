@@ -25,6 +25,10 @@ namespace 超市管理系统.ViewModel
     /// </summary>
     public class ViewModelLocator
     {
+        public static void Cleanup()
+        {
+            // TODO Clear the ViewModels
+        }
         /// <summary>
         /// Initializes a new instance of the ViewModelLocator class.
         /// </summary>
@@ -47,7 +51,14 @@ namespace 超市管理系统.ViewModel
             SimpleIoc.Default.Register<LoginViewModel>();
             SimpleIoc.Default.Register<IndexViewModel>();
             SimpleIoc.Default.Register<OrderViewModel>();
-
+            SimpleIoc.Default.Register<GoodsViewModel>();
+            SimpleIoc.Default.Register<CustomerViewModel>();
+            SimpleIoc.Default.Register<SettingViewModel>();
+            SimpleIoc.Default.Register<InStorageViewModel>();
+            SimpleIoc.Default.Register<OutStorageViewModel>();
+            SimpleIoc.Default.Register<MemberViewModel>();
+            SimpleIoc.Default.Register<SupplierViewModel>();
+            SimpleIoc.Default.Register<OrderDetailViewModel>();
 
         }
 
@@ -89,9 +100,66 @@ namespace 超市管理系统.ViewModel
             }
         }
 
-        public static void Cleanup()
+        public GoodsViewModel GoodsViewModel
         {
-            // TODO Clear the ViewModels
+            get
+            {
+                return ServiceLocator.Current.GetInstance<GoodsViewModel>();
+            }
         }
+
+        public CustomerViewModel CustomerViewModel
+        {
+            get
+            {
+                return ServiceLocator.Current.GetInstance<CustomerViewModel>();
+            }
+        }
+
+        public SettingViewModel SettingViewModel
+        {
+            get
+            {
+                return ServiceLocator.Current.GetInstance<SettingViewModel>();
+            }
+        }
+
+        public InStorageViewModel InStorageViewModel
+        {
+            get
+            {
+                return ServiceLocator.Current.GetInstance<InStorageViewModel>();
+            }
+        }
+        public OutStorageViewModel OutStorageViewModel
+        {
+            get
+            {
+                return ServiceLocator.Current.GetInstance<OutStorageViewModel>();
+            }
+        }
+        public MemberViewModel MemberViewModel
+        {
+            get
+            {
+                return ServiceLocator.Current.GetInstance<MemberViewModel>();
+            }
+        }
+        public SupplierViewModel SupplierViewModel
+        {
+            get
+            {
+                return ServiceLocator.Current.GetInstance<SupplierViewModel>();
+            }
+        }
+        public OrderDetailViewModel OrderDetailViewModel
+        {
+            get
+            {
+                return ServiceLocator.Current.GetInstance<OrderDetailViewModel>();
+            }
+        }
+
+
     }
 }

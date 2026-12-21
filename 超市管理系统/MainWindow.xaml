@@ -54,18 +54,16 @@
                     </TextBlock>
                 </StackPanel>
                 <StackPanel Grid.Row="1">
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="首页" Tag="&#xf015;" Command="{Binding NavigateCommand}"
-    CommandParameter="IndexView"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="商品下单" Tag="&#xf217;" Command="{Binding NavigateCommand}"
-    CommandParameter="OrderView"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="商品管理" Tag="&#xf16b;"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="顾客管理" Tag="&#xf2bc;"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="供应商管理" Tag="&#xf0d1;"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="出库管理" Tag="&#xf0ce;"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="入库管理" Tag="&#xf00b;"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="订单详情" Tag="&#xf1e8;"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="用户管理" Tag="&#xf2be;"/>
-                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="系统设置" Tag="&#xf085;"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="首页" Tag="&#xf015;" Command="{Binding NavigateCommand}" CommandParameter="IndexView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="商品下单" Tag="&#xf217;" Command="{Binding NavigateCommand}" CommandParameter="OrderView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="商品管理" Tag="&#xf16b;" Command="{Binding NavigateCommand}" CommandParameter="GoodsView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="顾客管理" Tag="&#xf2bc;" Command="{Binding NavigateCommand}" CommandParameter="CustomerView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="供应商管理" Tag="&#xf0d1;" Command="{Binding NavigateCommand}" CommandParameter="SupplierView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="出库管理" Tag="&#xf0ce;" Command="{Binding NavigateCommand}" CommandParameter="OutStorageView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="入库管理" Tag="&#xf00b;" Command="{Binding NavigateCommand}" CommandParameter="InStorageView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="订单详情" Tag="&#xf1e8;" Command="{Binding NavigateCommand}" CommandParameter="OrderDetailView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="用户管理" Tag="&#xf2be;" Command="{Binding NavigateCommand}" CommandParameter="MemberView"/>
+                    <RadioButton Style="{StaticResource MenuRadioButton}" Content="系统设置" Tag="&#xf085;" Command="{Binding NavigateCommand}" CommandParameter="SettingView"/>
                 </StackPanel>
 
             </Grid>
