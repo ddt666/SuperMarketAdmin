@@ -3,11 +3,17 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:超市管理系统.View"
+             xmlns:local="clr-namespace:超市管理系统.View" 
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
              mc:Ignorable="d" 
-             Background="{Binding AppData.BackgroundColor}"
              DataContext="{Binding Source={StaticResource Locator}, Path=CustomerViewModel}"
+             Background="{Binding AppData.BackGroundColor}"
              d:DesignHeight="450" d:DesignWidth="800">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadedCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor,AncestorType=UserControl}}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="40"/>
@@ -16,5 +22,25 @@
         <Border BorderBrush="Gray" BorderThickness="0 0 0 1">
             <TextBlock Text="顾客管理" VerticalAlignment="Center" Margin="5 0 0 0" Foreground="{Binding AppData.ForeGroundColor}" FontSize="14"/>
         </Border>
+
+        <!--content-->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+
+            <DataGrid ItemsSource="{Binding CustomerList}">
+                
+            </DataGrid>
+            <StackPanel Grid.Row="1" Margin="0 5 5 5" HorizontalAlignment="Right">
+                <Button Content="添加顾客" Width="80" Height="25"/>
+            </StackPanel>
+
+
+        </Grid>
     </Grid>
+    
+   
+    
 </UserControl>

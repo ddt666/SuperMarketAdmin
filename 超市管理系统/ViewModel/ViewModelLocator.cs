@@ -59,6 +59,7 @@ namespace 超市管理系统.ViewModel
             SimpleIoc.Default.Register<MemberViewModel>();
             SimpleIoc.Default.Register<SupplierViewModel>();
             SimpleIoc.Default.Register<OrderDetailViewModel>();
+            SimpleIoc.Default.Register<AddCustomerViewModel>();
 
         }
 
@@ -160,6 +161,13 @@ namespace 超市管理系统.ViewModel
             }
         }
 
+        public AddCustomerViewModel AddCustomerViewModel
+        {
+            get
+            {
+                return ServiceLocator.Current.GetInstance<AddCustomerViewModel>();
+            }
+        }
 
     }
 }
