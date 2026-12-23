@@ -34,7 +34,7 @@
                 
             </DataGrid>
             <StackPanel Grid.Row="1" Margin="0 5 5 5" HorizontalAlignment="Right">
-                <Button Content="添加顾客" Width="80" Height="25"/>
+                <Button Content="添加顾客" Width="80" Height="25" Command="{Binding OpenAddCommand}"/>
             </StackPanel>
 
 

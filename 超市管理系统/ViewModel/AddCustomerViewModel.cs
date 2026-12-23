@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
 using 超市管理系统.DAL;
 
 namespace 超市管理系统.ViewModel
@@ -12,18 +14,48 @@ namespace 超市管理系统.ViewModel
     {
         private CustomerProvider customerProvider = new CustomerProvider();
 
-        public Customer Customer { get; set; }
 
-        public RelayCommand AddCustomerCommand => new RelayCommand(() =>
+
+        private Customer _customer;
+        public Customer Customer
+        {
+            get { return _customer; }
+            set { _customer = value; RaisePropertyChanged(); }
+        }
+
+        public RelayCommand<Window> LoadedCommand => new RelayCommand<Window>((view) =>
         {
             Customer = new Customer();
-            if (string.IsNullOrEmpty(Customer.Name) || string.IsNullOrEmpty(Customer.Telephone))
+
+        });
+
+        public RelayCommand<Window> AddCommand => new RelayCommand<Window>((view) =>
+        {
+            if (string.IsNullOrWhiteSpace(Customer.Name))
             {
-                System.Windows.MessageBox.Show("客户姓名或电话不能为空", "提示", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                MessageBox.Show("请输入客户姓名");
                 return;
             }
-            customerProvider.Insert(Customer);
-            System.Windows.MessageBox.Show("客户添加成功", "提示", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+            if (string.IsNullOrWhiteSpace(Customer.Telephone))
+            {
+                MessageBox.Show("请输入客户电话");
+                return;
+            }
+            Customer.InsertDate =DateTime.Now;
+            int count =customerProvider.Insert(Customer);
+            if (count <= 0)
+            {
+                MessageBox.Show("添加失败");
+                return;
+            }
+            MessageBox.Show("添加成功");
+            view.DialogResult = true;
+            view.Close();
+        });
+
+        public RelayCommand<Window> CancelCommand => new RelayCommand<Window>((view) =>
+        {
+            view.Close();
         });
     }
 }

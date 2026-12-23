@@ -19,7 +19,7 @@ namespace 超市管理系统.View
     /// <summary>
     /// AddCustomerView.xaml 的交互逻辑
     /// </summary>
-    public partial class AddCustomerView : UserControl
+    public partial class AddCustomerView : Window
     {
         public AddCustomerView()
         {
