@@ -45,7 +45,8 @@ namespace 超市管理系统.ViewModel
             int count =customerProvider.Insert(Customer);
             if (count <= 0)
             {
-                MessageBox.Show("添加失败");
+
+                MessageBox.Show("添加失败,");
                 return;
             }
             MessageBox.Show("添加成功");
@@ -55,6 +56,7 @@ namespace 超市管理系统.ViewModel
 
         public RelayCommand<Window> CancelCommand => new RelayCommand<Window>((view) =>
         {
+
             view.Close();
         });
     }

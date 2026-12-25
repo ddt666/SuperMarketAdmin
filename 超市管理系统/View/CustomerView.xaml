@@ -30,11 +30,53 @@
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
 
-            <DataGrid ItemsSource="{Binding CustomerList}">
-                
+            <DataGrid Style="{StaticResource DataGridStyle}" ItemsSource="{Binding CustomerList}">
+                <!--<DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="Red"/>
+                        <Setter Property="BorderBrush" Value="#333"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>-->
+                <DataGrid.Columns>
+                    <!--<DataGridTextColumn Width="auto" Header="顾客ID" Binding="{Binding Id}"/>
+                    <DataGridTextColumn Width="auto" Header="顾客姓名" Binding="{Binding Name}"/>
+                    <DataGridTextColumn Width="auto" Header="顾客电话" Binding="{Binding Telephone}"/>
+                    <DataGridTextColumn Width="auto" Header="顾客地址" Binding="{Binding Address}"/>-->
+
+                    <DataGridTemplateColumn Width="auto" Header="序号">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Id}" Style="{StaticResource DataGridTextBoxStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Width="auto" Header="顾客姓名">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Name}" Style="{StaticResource DataGridTextBoxStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Width="auto" Header="顾客电话">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Telephone}" Style="{StaticResource DataGridTextBoxStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Width="auto" Header="顾客地址">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Address}" Style="{StaticResource DataGridTextBoxStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
             </DataGrid>
             <StackPanel Grid.Row="1" Margin="0 5 5 5" HorizontalAlignment="Right">
                 <Button Content="添加顾客" Width="80" Height="25" Command="{Binding OpenAddCommand}"/>
+                
             </StackPanel>
 
 

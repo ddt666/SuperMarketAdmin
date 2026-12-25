@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace 超市管理系统.ViewModel
 {
-    public class GoodsViewModel : ViewModelBase2
+    public class GoodsViewModel:ViewModelBase2
     {
+
+
     }
+    
 }
