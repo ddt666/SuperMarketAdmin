@@ -30,7 +30,7 @@
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
 
-            <DataGrid Style="{StaticResource DataGridStyle}" ItemsSource="{Binding CustomerList}">
+            <DataGrid Style="{StaticResource DataGridStyle}" ItemsSource="{Binding CustomerList}" SelectedItem="{Binding Customer}">
                 <!--<DataGrid.ColumnHeaderStyle>
                     <Style TargetType="DataGridColumnHeader">
                         <Setter Property="Background" Value="Red"/>
@@ -68,16 +68,30 @@
                     <DataGridTemplateColumn Width="auto" Header="顾客地址">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding Address}" Style="{StaticResource DataGridTextBoxStyle}"/>
+                                <TextBox Text="{Binding Address}" Style="{StaticResource DataGridTextBoxStyle}" HorizontalAlignment="Left"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                 </DataGrid.Columns>
             </DataGrid>
-            <StackPanel Grid.Row="1" Margin="0 5 5 5" HorizontalAlignment="Right">
-                <Button Content="添加顾客" Width="80" Height="25" Command="{Binding OpenAddCommand}"/>
-                
-            </StackPanel>
+            
+            <Grid Grid.Row="1"> 
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0 5 5 5" HorizontalAlignment="Left" Orientation="Horizontal">
+                    <TextBlock Text="当前顾客" Width="80" Height="25" Margin="0 0 10 0" Foreground="{Binding AppData.ForeGroundColor}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding Customer.Name}" Width="80" Height="25" Foreground="{Binding AppData.ForeGroundColor}"  VerticalAlignment="Center"/>
+
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="0 5 5 5" HorizontalAlignment="Right" Orientation="Horizontal">
+                    <Button Content="添加顾客" Width="80" Height="25" Command="{Binding OpenAddCommand}" Margin="0 0 10 0"/>
+                    <Button Content="删除顾客" Width="80" Height="25" Command="{Binding DeleteCommand}"/>
+
+                </StackPanel>
+            </Grid>
+            
 
 
         </Grid>

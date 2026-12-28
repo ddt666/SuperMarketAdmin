@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using 超市管理系统.DAL;
 using 超市管理系统.View;
 
@@ -22,11 +24,27 @@ namespace 超市管理系统.ViewModel
             set { _customerList = value;  RaisePropertyChanged(); }
         }
 
+        private Customer _customer;
+
+        /// <summary>
+        /// 当前选中的顾客
+        /// </summary>
+        public Customer Customer
+        {
+            get { return _customer; }
+            set { 
+                _customer = value; 
+                RaisePropertyChanged();
+            }
+        }
+
+
         public RelayCommand LoadedCommand => new RelayCommand(() =>
         {
             //在这里执行加载数据的逻辑
             //例如，调用服务获取数据并更新视图模型的属性
             CustomerList = customerProvider.GetEntities().ToList();
+            Customer = null;
         });
 
         public RelayCommand<UserControl> OpenAddCommand => new RelayCommand<UserControl>((view) =>
@@ -42,5 +60,28 @@ namespace 超市管理系统.ViewModel
             
 
         });
+
+
+        public RelayCommand<UserControl> DeleteCommand => new RelayCommand<UserControl>((view) =>
+        { 
+            if (Customer == null)
+            {
+                MessageBox.Show("请选择要删除的顾客");
+                return;
+            }
+            if (MessageBox.Show($"确定要删除{Customer.Name}吗？", "删除确认", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            {
+                int count = customerProvider.Delete(Customer);
+                if (count <= 0)
+                {
+                    MessageBox.Show("删除失败");
+                    return;
+                }
+                MessageBox.Show("删除成功");
+                CustomerList = customerProvider.GetEntities().ToList();
+            }
+        });
+
+
     }
 }
