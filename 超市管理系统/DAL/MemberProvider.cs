@@ -23,6 +23,12 @@ namespace 超市管理系统.DAL
             db.Entry(entity).State = System.Data.Entity.EntityState.Added;
             return db.SaveChanges();
         }
+
+        public int Save()
+        {
+            return db.SaveChanges();
+        }
+
         public int Update(Member entity)
         {
             db.Entry(entity).State = System.Data.Entity.EntityState.Modified;

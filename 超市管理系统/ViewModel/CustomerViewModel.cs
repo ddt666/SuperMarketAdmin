@@ -1,4 +1,5 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using CommonServiceLocator;
+using GalaSoft.MvvmLight.Command;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,6 +8,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Xml.Linq;
 using 超市管理系统.DAL;
 using 超市管理系统.View;
 
@@ -21,7 +23,7 @@ namespace 超市管理系统.ViewModel
         public List<Customer> CustomerList
         {
             get { return _customerList; }
-            set { _customerList = value;  RaisePropertyChanged(); }
+            set { Set(ref _customerList, value); }
         }
 
         private Customer _customer;
@@ -32,9 +34,9 @@ namespace 超市管理系统.ViewModel
         public Customer Customer
         {
             get { return _customer; }
-            set { 
-                _customer = value; 
-                RaisePropertyChanged();
+            set
+            {
+                Set(ref _customer, value);
             }
         }
 
@@ -47,6 +49,9 @@ namespace 超市管理系统.ViewModel
             Customer = null;
         });
 
+        /// <summary>
+        /// 添加顾客
+        /// </summary>
         public RelayCommand<UserControl> OpenAddCommand => new RelayCommand<UserControl>((view) =>
         {
             //在这里执行打开添加顾客窗口的逻辑
@@ -57,13 +62,13 @@ namespace 超市管理系统.ViewModel
                 //在添加顾客窗口关闭后，重新加载顾客列表
                 CustomerList = customerProvider.GetEntities().ToList();
             }
-            
+
 
         });
 
 
         public RelayCommand<UserControl> DeleteCommand => new RelayCommand<UserControl>((view) =>
-        { 
+        {
             if (Customer == null)
             {
                 MessageBox.Show("请选择要删除的顾客");
@@ -82,6 +87,36 @@ namespace 超市管理系统.ViewModel
             }
         });
 
+        public RelayCommand<UserControl> SaveCommand => new RelayCommand<UserControl>((view) =>
+        {
+            int count = customerProvider.Save();
+            if (count <= 0)
+            {
+                MessageBox.Show("保存失败");
+                return;
+            }
+            MessageBox.Show("保存成功");
+            CustomerList = customerProvider.GetEntities().ToList();
+        });
 
+
+        //EditCommand
+        public RelayCommand<UserControl> EditCommand => new RelayCommand<UserControl>(view =>
+        {
+            if (Customer == null)
+                return;
+            var vm = ServiceLocator.Current.GetInstance<EditCustomerViewModel>();
+            vm.Customer = Customer;
+            //在这里执行打开添加顾客窗口的逻辑
+            //例如，创建并显示一个新的窗口
+            EditCustomerView editCustomerWindow = new EditCustomerView();
+            if (editCustomerWindow.ShowDialog().Value == true)
+            {
+                //在添加顾客窗口关闭后，重新加载顾客列表
+                CustomerList = customerProvider.GetEntities().ToList();
+            }
+
+
+        });
     }
 }

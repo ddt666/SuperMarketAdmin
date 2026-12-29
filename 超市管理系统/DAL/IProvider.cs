@@ -24,5 +24,7 @@ namespace 超市管理系统.DAL
         /// </summary>
         /// <returns></returns>
         IEnumerable<T> GetEntities();
+
+        int Save();
     }
 }

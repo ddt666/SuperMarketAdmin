@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:超市管理系统.View" xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         mc:Ignorable="d" 
         Height="450" Width="600"
-        WindowStartupLocation="CenterOwner"
+        WindowStartupLocation="CenterScreen"
         DataContext="{Binding Source={StaticResource Locator}, Path=AddCustomerViewModel}"
         Background="{Binding AppData.BackGroundColor}"
         Foreground="{Binding AppData.ForeGroundColor}"
@@ -23,7 +23,7 @@
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
         <Grid Grid.Row="0" Height="50">
-            <TextBlock Text="添加客户" VerticalAlignment="Center" FontSize="24" HorizontalAlignment="Center"/>
+            <TextBlock Text="添加顾客" VerticalAlignment="Center" FontSize="24" HorizontalAlignment="Center"/>
         </Grid>
         <StackPanel Grid.Row="1" HorizontalAlignment="Center" Width="500">
             <StackPanel Orientation="Horizontal" Margin="10">

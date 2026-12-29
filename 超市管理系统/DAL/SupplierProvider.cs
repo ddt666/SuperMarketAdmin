@@ -29,5 +29,9 @@ namespace 超市管理系统.DAL
             return db.SaveChanges();
         }
 
+        public int Save()
+        {
+            return db.SaveChanges();
+        }
     }
 }

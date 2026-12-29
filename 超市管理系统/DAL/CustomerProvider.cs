@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace 超市管理系统.DAL
 {
+
     internal class CustomerProvider : ProviderBase, IProvider<Customer>
     {
         public int Delete(Customer entity)
@@ -23,6 +24,12 @@ namespace 超市管理系统.DAL
             db.Entry(entity).State = System.Data.Entity.EntityState.Added;
             return db.SaveChanges();
         }
+
+        public int Save()
+        {
+            return db.SaveChanges();
+        }
+
         public int Update(Customer entity)
         {
             db.Entry(entity).State = System.Data.Entity.EntityState.Modified;

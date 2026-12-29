@@ -87,7 +87,9 @@
                 </StackPanel>
                 <StackPanel Grid.Column="1" Margin="0 5 5 5" HorizontalAlignment="Right" Orientation="Horizontal">
                     <Button Content="添加顾客" Width="80" Height="25" Command="{Binding OpenAddCommand}" Margin="0 0 10 0"/>
-                    <Button Content="删除顾客" Width="80" Height="25" Command="{Binding DeleteCommand}"/>
+                    <Button Content="删除顾客" Width="80" Height="25" Command="{Binding DeleteCommand}" Margin="0 0 10 0"/>
+                    <Button Content="修改顾客" Width="80" Height="25" Command="{Binding EditCommand}" Margin="0 0 10 0"/>
+                    <Button Content="保存" Width="80" Height="25" Command="{Binding SaveCommand}"/>
 
                 </StackPanel>
             </Grid>
